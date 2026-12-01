@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simeon Todd — Cybersecurity / SOC Analyst</title>
+<meta name="description" content="Computer science student building hands-on blue-team security projects: SIEM detection, incident response, and AI-assisted alert triage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --base:#F4F6F9;
+    --panel:#FFFFFF;
+    --ink:#0E1726;
+    --muted:#5A6B7B;
+    --line:#E1E7EE;
+    --accent:#0E7C86;
+    --accent-deep:#0A5A62;
+    --console:#0C1420;
+    --console-line:#243244;
+    --sev-high:#E1711C;
+    --sev-crit:#D1424C;
+    --sev-low:#2E9E6B;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--base);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-0.02em}
+  a{color:inherit}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(244,246,249,0.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1080px;margin:0 auto}
+  .brand{font-family:'Space Grotesk';font-weight:700;font-size:1.05rem}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:26px;font-size:0.92rem;font-weight:500}
+  .nav-links a{color:var(--muted);text-decoration:none;transition:color .15s}
+  .nav-links a:hover{color:var(--ink)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 64px;display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center}
+  .avail{display:inline-flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;color:var(--accent-deep);background:#E3F2F3;padding:6px 12px;border-radius:999px;margin-bottom:22px}
+  .avail .dot{width:8px;height:8px;border-radius:50%;background:var(--sev-low);box-shadow:0 0 0 3px rgba(46,158,107,0.2)}
+  .hero h1{font-size:3.15rem;font-weight:700;margin-bottom:18px}
+  .hero .lead{font-size:1.18rem;color:var(--muted);max-width:30ch;margin-bottom:30px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;font-family:'Space Grotesk';font-weight:600;font-size:0.95rem;padding:12px 22px;border-radius:10px;text-decoration:none;transition:background .15s,border-color .15s,transform .1s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-deep)}
+  .btn-ghost{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+  /* console card */
+  .console{background:var(--console);border-radius:var(--radius);padding:22px;box-shadow:0 24px 50px -24px rgba(14,23,38,0.5);color:#D8E0EA;font-family:'JetBrains Mono',monospace}
+  .console-top{display:flex;align-items:center;gap:7px;margin-bottom:18px}
+  .console-top i{width:11px;height:11px;border-radius:50%;background:var(--console-line);display:inline-block}
+  .console-top .lbl{margin-left:auto;font-size:0.72rem;color:#6B7A8D;letter-spacing:0.04em}
+  .sev-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;background:rgba(225,113,28,0.12);border:1px solid rgba(225,113,28,0.35);margin-bottom:16px}
+  .sev-bar b{color:var(--sev-high);font-size:0.9rem;letter-spacing:0.05em}
+  .sev-bar span{font-size:0.75rem;color:#8A98A9}
+  .c-row{display:flex;gap:10px;padding:7px 0;font-size:0.82rem;border-bottom:1px solid var(--console-line)}
+  .c-row:last-child{border-bottom:0}
+  .c-row .k{color:#6B7A8D;min-width:74px;flex-shrink:0}
+  .c-row .v{color:#D8E0EA}
+  .c-row .v.mitre{color:#5FC9D6}
+
+  /* sections */
+  section{padding:60px 0}
+  .eyebrow{font-family:'Space Grotesk';font-weight:600;font-size:0.9rem;color:var(--accent);margin-bottom:10px}
+  .sec-title{font-size:1.9rem;font-weight:700;margin-bottom:8px}
+  .sec-sub{color:var(--muted);margin-bottom:38px;max-width:60ch}
+
+  /* at a glance */
+  .glance{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .glance div{background:var(--panel);padding:22px 20px}
+  .glance .g-k{font-size:0.78rem;color:var(--muted);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em}
+  .glance .g-v{font-family:'Space Grotesk';font-weight:600;font-size:1.02rem;line-height:1.3}
+  @media(max-width:760px){.glance{grid-template-columns:repeat(2,1fr)}}
+
+  /* projects */
+  .proj{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin-bottom:22px;transition:border-color .15s,box-shadow .15s}
+  .proj:hover{border-color:var(--accent);box-shadow:0 14px 40px -28px rgba(14,124,134,0.5)}
+  .proj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .proj h3{font-size:1.4rem;font-weight:600}
+  .proj .oneline{color:var(--muted);margin-bottom:20px;font-size:1.02rem}
+  .proj ul{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+  .proj li{position:relative;padding-left:24px;font-size:0.96rem;color:#273340}
+  .proj li::before{content:"";position:absolute;left:4px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .tag{font-family:'JetBrains Mono';font-size:0.76rem;color:#3B4A59;background:#EEF2F6;border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+  .repo{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk';font-weight:600;font-size:0.92rem;color:var(--accent);text-decoration:none}
+  .repo:hover{color:var(--accent-deep);text-decoration:underline}
+
+  /* capabilities */
+  .caps{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .cap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .cap h3{font-size:1.05rem;font-weight:600;margin-bottom:16px}
+  .cap .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:0.86rem;color:#2B3844;background:var(--base);border:1px solid var(--line);padding:6px 12px;border-radius:7px}
+  @media(max-width:700px){.caps{grid-template-columns:1fr}}
+
+  /* about + contact */
+  .about p{font-size:1.1rem;color:#28333F;max-width:66ch}
+  .contact{background:var(--console);border-radius:var(--radius);padding:48px 40px;text-align:center;color:#D8E0EA}
+  .contact h2{font-size:2rem;color:#fff;margin-bottom:12px}
+  .contact p{color:#93A4B6;margin-bottom:28px}
+  .contact .cta-row{justify-content:center}
+  .btn-light{background:#fff;color:var(--console)}
+  .btn-light:hover{background:#E3F2F3}
+  .btn-outline{border:1px solid var(--console-line);color:#D8E0EA}
+  .btn-outline:hover{border-color:#4A6076}
+
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:0.88rem}
+
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr;padding:48px 0}
+    .hero h1{font-size:2.5rem}
+    .hero .lead{max-width:none}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(14px);animation:rise .7s ease forwards}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand">Simeon Todd<span>.</span></div>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="reveal">
+    <span class="avail"><span class="dot"></span>Open to Summer 2027 security internships</span>
+    <h1>Blue-team security, built hands-on.</h1>
+    <p class="lead">Computer science student focused on detection, response, and AI-assisted triage for the modern SOC.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-ghost" href="https://github.com/codinwithsim" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="console reveal" aria-label="Example alert triage output">
+    <div class="console-top"><i></i><i></i><i></i><span class="lbl">alert-triage</span></div>
+    <div class="sev-bar"><b>SEVERITY: HIGH</b><span>rule 2502 · level 10</span></div>
+    <div class="c-row"><span class="k">summary</span><span class="v">Repeated failed SSH logins from one source in seconds.</span></div>
+    <div class="c-row"><span class="k">mitre</span><span class="v mitre">T1110 — Brute Force</span></div>
+    <div class="c-row"><span class="k">action</span><span class="v">Block source IP; confirm no login succeeded after.</span></div>
+    <div class="c-row"><span class="k">verdict</span><span class="v">Escalate — not a false positive.</span></div>
+  </div>
+</header>
+
+<main>
+<section class="wrap" style="padding-top:20px">
+  <div class="glance">
+    <div><div class="g-k">Target role</div><div class="g-v">SOC / Security Analyst</div></div>
+    <div><div class="g-k">Education</div><div class="g-v">B.S. Computer Science<br>Georgia State · 2028</div></div>
+    <div><div class="g-k">Certifications</div><div class="g-v">Security+ &amp; Network+<br>in progress</div></div>
+    <div><div class="g-k">Training</div><div class="g-v">TryHackMe<br>SOC Level 1</div></div>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <div class="eyebrow">Projects</div>
+  <h2 class="sec-title">Things I've built and broken</h2>
+  <p class="sec-sub">Two self-directed projects that cover the full loop: detect an attack, respond to it, and use AI to triage it faster.</p>
+
+  <article class="proj">
+    <div class="proj-head">
+      <h3>Home SOC Lab — Wazuh SIEM</h3>
+    </div>
+    <p class="oneline">A detection-and-response lab built from scratch on a single machine.</p>
+    <ul>
+      <li>Deployed a Wazuh SIEM (indexer, manager, dashboard) on Ubuntu Server and enrolled a live endpoint agent.</li>
+      <li>Simulated SSH brute-force attacks with Hydra, detected them through log correlation, and wrote a custom detection rule mapped to MITRE ATT&amp;CK.</li>
+      <li>Added automated response with fail2ban to ban source IPs after repeated failures.</li>
+      <li>Documented each detection as a written incident report.</li>
+    </ul>
+    <div class="tags">
+      <span class="tag">Wazuh</span><span class="tag">Linux</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Hydra</span><span class="tag">fail2ban</span><span class="tag">Incident Response</span>
+    </div>
+    <a class="repo" href="https://github.com/codinwithsim/home-soc-lab" target="_blank" rel="noopener">View on GitHub</a>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <h3>AI-Powered Alert Triage Assistant</h3>
+    </div>
+    <p class="oneline">An LLM tool that gives analysts a first-pass verdict on any alert.</p>
+    <ul>
+      <li>Built a Python tool using the Google Gemini API to summarize an alert, rate its severity, map it to MITRE ATT&amp;CK, and recommend a response.</li>
+      <li>Prompt-engineered for strict JSON output, then parsed it in Python to produce clean, analyst-ready reports in batch.</li>
+      <li>Kept API keys out of source using environment variables and .gitignore.</li>
+      <li>Designed as an assistant, not a decision-maker — a human analyst verifies every verdict.</li>
+    </ul>
+    <div class="tags">
+      <span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">Prompt Engineering</span><span class="tag">JSON</span><span class="tag">MITRE ATT&amp;CK</span>
+    </div>
+    <a class="repo" href="https://github.com/codinwithsim/ai-triage-assistant" target="_blank" rel="noopener">View on GitHub</a>
+  </article>
+</section>
+
+<section id="capabilities" class="wrap">
+  <div class="eyebrow">Capabilities</div>
+  <h2 class="sec-title">What I work with</h2>
+  <p class="sec-sub">Skills built through projects, coursework, and continuous hands-on practice.</p>
+  <div class="caps">
+    <div class="cap">
+      <h3>Detection &amp; Response</h3>
+      <div class="chips">
+        <span class="chip">Log analysis</span><span class="chip">Alert triage</span><span class="chip">SIEM operation</span><span class="chip">Custom detection rules</span><span class="chip">Brute-force detection</span><span class="chip">Automated response</span><span class="chip">Incident reporting</span>
+      </div>
+    </div>
+    <div class="cap">
+      <h3>Tools &amp; Platforms</h3>
+      <div class="chips">
+        <span class="chip">Wazuh</span><span class="chip">fail2ban</span><span class="chip">Hydra</span><span class="chip">Linux / Ubuntu</span><span class="chip">Unix shell</span><span class="chip">UTM</span><span class="chip">Git &amp; GitHub</span>
+      </div>
+    </div>
+    <div class="cap">
+      <h3>Programming</h3>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">C</span><span class="chip">Bash</span>
+      </div>
+    </div>
+    <div class="cap">
+      <h3>AI</h3>
+      <div class="chips">
+        <span class="chip">LLM integration (Gemini API)</span><span class="chip">Prompt engineering</span><span class="chip">Structured output</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="wrap about">
+  <div class="eyebrow">About</div>
+  <h2 class="sec-title">Why security</h2>
+  <p>I'm a computer science student at Georgia State University moving into cybersecurity, aiming for a SOC analyst role. My CS background means I understand how systems work under the hood — and I'm using that to learn how to defend them. Rather than only studying theory, I build real labs, run attacks against them, and document what I find. I'm currently working toward my CompTIA Security+ and applying for Summer 2027 security internships.</p>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="contact">
+    <h2>Let's talk</h2>
+    <p>Open to Summer 2027 cybersecurity internships and happy to connect.</p>
+    <div class="cta-row">
+      <a class="btn btn-light" href="mailto:simtoddpresents@gmail.com">Email me</a>
+      <a class="btn btn-outline" href="https://linkedin.com/in/simeon-todd-a17109449" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-outline" href="https://github.com/codinwithsim" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Simeon Todd · Built from scratch</footer>
+
+</body>
+</html>
