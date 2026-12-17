@@ -204,15 +204,15 @@
     <div class="proj-head">
       <h3>AI-Powered Alert Triage Assistant</h3>
     </div>
-    <p class="oneline">An LLM tool that gives analysts a first-pass verdict on any alert.</p>
+    <p class="oneline">An LLM tool that pulls live alerts straight from a Wazuh SIEM and triages each one automatically.</p>
     <ul>
-      <li>Built a Python tool using the Google Gemini API to summarize an alert, rate its severity, map it to MITRE ATT&amp;CK, and recommend a response.</li>
-      <li>Prompt-engineered for strict JSON output, then parsed it in Python to produce clean, analyst-ready reports in batch.</li>
-      <li>Kept API keys out of source using environment variables and .gitignore.</li>
-      <li>Designed as an assistant, not a decision-maker — a human analyst verifies every verdict.</li>
+      <li>Connected a Python tool to a live Wazuh SIEM — it queries the indexer over the network and pulls the highest-severity alerts automatically, with no manual input.</li>
+      <li>Runs each alert through the Google Gemini API to produce a summary, severity rating, MITRE ATT&amp;CK mapping, recommended action, and false-positive assessment.</li>
+      <li>Prompt-engineered for strict JSON output, then parsed in Python into clean, analyst-ready triage reports.</li>
+      <li>Kept all secrets — API key and SIEM credentials — out of source using environment variables and .gitignore; built as an assistant a human analyst verifies, not a decision-maker.</li>
     </ul>
     <div class="tags">
-      <span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">Prompt Engineering</span><span class="tag">JSON</span><span class="tag">MITRE ATT&amp;CK</span>
+      <span class="tag">Python</span><span class="tag">Wazuh SIEM</span><span class="tag">Gemini API</span><span class="tag">Prompt Engineering</span><span class="tag">JSON</span><span class="tag">MITRE ATT&amp;CK</span>
     </div>
     <a class="repo" href="https://github.com/codinwithsim/ai-triage-assistant" target="_blank" rel="noopener">View on GitHub</a>
   </article>
